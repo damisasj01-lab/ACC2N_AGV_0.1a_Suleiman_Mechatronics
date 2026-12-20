@@ -1,0 +1,47 @@
+{
+  "straight": {
+    "ss_speed_mps": 0.9999999933270362,
+    "ss_speed_err_pct": 6.672963848153302e-07,
+    "left_right_rpm_diff_mean": 0.12132592215375194,
+    "heading_drift_deg_at_8s": -0.058170722557733104,
+    "max_wheel_spread_rpm": 0.8255443464875043,
+    "peak_current_A": 0.6129157333678087,
+    "max_duty": 0.8860798609157093,
+    "speed_1p5_mps": 1.499989306824356
+  },
+  "pivot": {
+    "left_rpm": -27.046397328436075,
+    "right_rpm": 27.045242498537593,
+    "forward_speed_mps": 0.0009305744763063405,
+    "yaw_rate_rad_s": 1.0055260254499734,
+    "yaw_cmd_rad_s": 1.0,
+    "yaw_rate_loss_pct": -0.5526025449973382,
+    "peak_current_A": 2.227382511908402,
+    "x_drift_m": 0.00034559803325248824
+  },
+  "arc": {
+    "left_rpm": 49.88627822443983,
+    "right_rpm": 77.43766940940154,
+    "v_mps": 0.9999999462813189
+  },
+  "slope_payload": {
+    "speed_mps": 1.0000010349849662,
+    "mean_current_A": 2.9502182395127527,
+    "peak_current_A": 3.0713006811414187,
+    "duty_mean": 0.647981009560286,
+    "torque_per_wheel_Nm": 6.288104000117394,
+    "rated_Nm": 6.0
+  },
+  "open_loop": {
+    "speed_mps": 1.049611836010511,
+    "err_pct": 4.961183601051089,
+    "wheel_spread_rpm": 2.9832020575362206,
+    "heading_drift_deg_at_8s": -4.826975933025755
+  },
+  "low_batt": {
+    "speed_mps": 1.000004245122249,
+    "err_pct": 0.0004245122249058042,
+    "wheel_spread_rpm": 0.34535061461910455,
+    "heading_drift_deg_at_8s": -0.07207907019016843
+  }
+}
