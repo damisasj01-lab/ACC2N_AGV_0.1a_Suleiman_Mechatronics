@@ -8,19 +8,21 @@
 |---|---|
 | `src/agv_motor_control.py` | Motor model, encoder, PID, skid-steer kinematics, yaw-rate loop (the design) |
 | `src/run_all.py` | Runs the 7 simulation scenarios, writes `data/*.csv` and `data/summary.json` |
-| `src/make_figures.py`, `src/make_video.py` | Figures and the dashboard recording |
+| `src/make_figures.py`, `src/make_video2.py` | Figures and the dashboard recording |
 | `firmware/motor_control_esp32.ino` | Same algorithm as ESP32 firmware (reference, not run on hardware) |
 | `figures/` | Design and simulation screenshots |
 | `video/mechatronics_simulation.mp4` | Screen recording of the simulation |
 | `data/` | Logged results (CSV) |
 | `report/` | Report PDF |
 
-**Video link (if too large for GitHub):** _add your Google Drive / YouTube unlisted link here_
+**Video:** `video/mechatronics_simulation.mp4` (116 s, 0.75 MB, inside GitHub's 25 MB browser limit, so it can be played or downloaded straight from the repo)
 
 ## Design in one paragraph
 Each of the 6 wheels has its own PID loop at 50 Hz that reads its encoder (4096 counts/rev) and sets PWM to a 24 V / 15 A H-bridge channel. The (v, w) command (20 Hz, v in -1.5..1.5 m/s, w in -1..1 rad/s) is converted to left and right wheel RPM (`vL = v - w*b/2`, `vR = v + w*b/2`, wheel radius 0.15 m, track 0.65 m). The three left wheels share one setpoint and the three right wheels share another. A slew limiter holds acceleration to 1 m/s². Feed-forward gives a fast response, conditional integration prevents windup, and an outer yaw-rate PI loop using the IMU gyro corrects skid-steer scrub so a 1.0 rad/s command really gives 1.0 rad/s.
 
 **Motor model:** 24 V brushed DC model with the datasheet numbers (100 W, 6 N.m, 100 RPM), used as the brief allows for a brushless motor.
+
+Repo: https://github.com/damisasj01-lab/ACC2N_AGV_0.1a_Suleiman_Mechatronics
 
 ## Results (all from `data/summary.json`)
 | Test | Result |
@@ -38,7 +40,7 @@ Each of the 6 wheels has its own PID loop at 50 Hz that reads its encoder (4096 
 pip install numpy matplotlib
 python src/run_all.py
 python src/make_figures.py
-python src/make_video.py
+python src/make_video2.py   # optional: re-renders the recording
 ```
 
 ## Sources
